@@ -1,0 +1,14 @@
+{
+  "bytes": 8388608,
+  "blockCount": 2097153,
+  "instructionCount": 3774877,
+  "regions": 1,
+  "auxiliaryCapacityBytes": 1048576,
+  "auxiliaryLimitBytes": 2097152,
+  "auxiliaryGatePass": true,
+  "elapsedMilliseconds": 575.0879,
+  "allocatedBytes": 1593456,
+  "peakWorkingSetBytes": 43560960,
+  "expectedBlockCount": 2097153,
+  "countsMatchExpected": true
+}

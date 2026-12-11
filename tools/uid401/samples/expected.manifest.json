@@ -1,0 +1,184 @@
+{
+  "generator": "BlockScan.Oracle (iced NuGet 1.21.0, HashSet leader reference)",
+  "blocks": [
+    {
+      "region": 0,
+      "index": 0,
+      "start": 0,
+      "end": 7,
+      "instructionCount": 2,
+      "terminator": "None",
+      "branchKind": "None",
+      "truncated": false
+    },
+    {
+      "region": 0,
+      "index": 1,
+      "start": 7,
+      "end": 13,
+      "instructionCount": 3,
+      "terminator": "ConditionalBranch",
+      "branchKind": "NearDirect",
+      "branchTarget": "0x1007",
+      "branchRegion": 0,
+      "branchOffset": 7,
+      "truncated": false
+    },
+    {
+      "region": 0,
+      "index": 2,
+      "start": 13,
+      "end": 22,
+      "instructionCount": 3,
+      "terminator": "ConditionalBranch",
+      "branchKind": "NearDirect",
+      "branchTarget": "0x101B",
+      "branchRegion": 0,
+      "branchOffset": 27,
+      "truncated": false
+    },
+    {
+      "region": 0,
+      "index": 3,
+      "start": 22,
+      "end": 26,
+      "instructionCount": 2,
+      "terminator": "UnconditionalBranch",
+      "branchKind": "NearDirect",
+      "branchTarget": "0x101B",
+      "branchRegion": 0,
+      "branchOffset": 27,
+      "truncated": false
+    },
+    {
+      "region": 0,
+      "index": 4,
+      "start": 26,
+      "end": 27,
+      "instructionCount": 1,
+      "terminator": "None",
+      "branchKind": "None",
+      "truncated": false
+    },
+    {
+      "region": 0,
+      "index": 5,
+      "start": 27,
+      "end": 28,
+      "instructionCount": 1,
+      "terminator": "Return",
+      "branchKind": "None",
+      "truncated": false
+    },
+    {
+      "region": 0,
+      "index": 6,
+      "start": 28,
+      "end": 29,
+      "instructionCount": 1,
+      "terminator": "Interrupt",
+      "branchKind": "None",
+      "truncated": false
+    },
+    {
+      "region": 0,
+      "index": 7,
+      "start": 29,
+      "end": 31,
+      "instructionCount": 2,
+      "terminator": "Return",
+      "branchKind": "None",
+      "truncated": false
+    },
+    {
+      "region": 1,
+      "index": 0,
+      "start": 0,
+      "end": 9,
+      "instructionCount": 2,
+      "terminator": "IndirectBranch",
+      "branchKind": "Indirect",
+      "truncated": false
+    },
+    {
+      "region": 1,
+      "index": 1,
+      "start": 9,
+      "end": 10,
+      "instructionCount": 1,
+      "terminator": "Return",
+      "branchKind": "None",
+      "truncated": false
+    },
+    {
+      "region": 2,
+      "index": 0,
+      "start": 0,
+      "end": 5,
+      "instructionCount": 1,
+      "terminator": "UnconditionalBranch",
+      "branchKind": "NearDirect",
+      "branchTarget": "0x101B",
+      "branchRegion": 0,
+      "branchOffset": 27,
+      "truncated": false
+    },
+    {
+      "region": 2,
+      "index": 1,
+      "start": 5,
+      "end": 6,
+      "instructionCount": 1,
+      "terminator": "Return",
+      "branchKind": "None",
+      "truncated": false
+    },
+    {
+      "region": 4,
+      "index": 0,
+      "start": 0,
+      "end": 3,
+      "instructionCount": 2,
+      "terminator": "Return",
+      "branchKind": "None",
+      "truncated": false
+    },
+    {
+      "region": 4,
+      "index": 1,
+      "start": 3,
+      "end": 4,
+      "instructionCount": 1,
+      "terminator": "Exception",
+      "branchKind": "None",
+      "truncated": true
+    }
+  ],
+  "regions": [
+    {
+      "index": 0,
+      "length": 31,
+      "blockCount": 8
+    },
+    {
+      "index": 1,
+      "length": 10,
+      "blockCount": 2
+    },
+    {
+      "index": 2,
+      "length": 6,
+      "blockCount": 2
+    },
+    {
+      "index": 3,
+      "length": 0,
+      "blockCount": 0
+    },
+    {
+      "index": 4,
+      "length": 4,
+      "blockCount": 2
+    }
+  ]
+}

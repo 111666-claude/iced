@@ -1,0 +1,127 @@
+{
+  "ok": true,
+  "elapsedSeconds": 28.74,
+  "limitBytes": 2097152,
+  "checks": [
+    {
+      "name": "build BlockScan.Cli",
+      "ok": true,
+      "detail": "Determining projects to restore...\n  Restored /home/codex/feedback/uid401/src/csharp/Intel/BlockScan.Cli/BlockScan.Cli.csproj (in 119 ms).\n  Restored /home/codex/feedback/uid401/src/csharp/Intel/Iced/Iced.csproj (in 236 ms).\n  Iced -> /home/codex/feedback/uid401/src/csharp/Intel/Iced/bin/Debug/netstandard2.1/Iced.dll\n  BlockScan.Cli -> /home/codex/feedback/uid401/src/csharp/Intel/BlockScan.Cli/bin/Debug/net10.0/blockscan.dll\n\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:05.44"
+    },
+    {
+      "name": "generate fixed small samples",
+      "ok": true,
+      "detail": "{\n  \"written\": \"/home/codex/feedback/uid401/tools/uid401/samples\",\n  \"samples\": [\n    {\n      \"fileName\": \"ctrl.bin\",\n      \"baseAddress\": 4096,\n      \"length\": 31\n    },\n    {\n      \"fileName\": \"side.bin\",\n      \"baseAddress\": 4198400,\n      \"length\": 10\n    },\n    {\n      \"fileName\": \"cross.bin\",\n      \"baseAddress\": 20480,\n      \"length\": 6\n    },\n    {\n      \"fileName\": \"empty.bin\",\n      \"baseAddress\": 24576,\n      \"length\": 0\n    },\n    {\n      \"fileName\": \"trunc.bin\",\n      \"baseAddress\": 28672,\n      \"length\": 4\n    }\n  ]\n}"
+    },
+    {
+      "name": "independent oracle manifest",
+      "ok": true,
+      "detail": "oracle wrote 14 blocks across 5 regions -> /home/codex/feedback/uid401/tools/uid401/samples/expected.manifest.json"
+    },
+    {
+      "name": "oracle block count is 14",
+      "ok": true,
+      "detail": "count=14 generator=BlockScan.Oracle (iced NuGet 1.21.0, HashSet leader reference)"
+    },
+    {
+      "name": "verify exit code 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest block start/end/count/terminator/branches match",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "whole-region decode identical to Decoder API",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "branch endpoints align with block starts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "full scan reports 14 blocks",
+      "ok": true,
+      "detail": "count=14"
+    },
+    {
+      "name": "cancel/resume join after 1 blocks (cp=r0:0x7:1)",
+      "ok": true,
+      "detail": "prefix=1 suffix=13 joined=14"
+    },
+    {
+      "name": "cancel/resume join after 4 blocks (cp=r0:0x1A:4)",
+      "ok": true,
+      "detail": "prefix=4 suffix=10 joined=14"
+    },
+    {
+      "name": "cancel/resume join after 5 blocks (cp=r0:0x1B:5)",
+      "ok": true,
+      "detail": "prefix=5 suffix=9 joined=14"
+    },
+    {
+      "name": "cancel/resume join after 8 blocks (cp=r1:0x0:0)",
+      "ok": true,
+      "detail": "prefix=8 suffix=6 joined=14"
+    },
+    {
+      "name": "cancel/resume join after 10 blocks (cp=r2:0x0:0)",
+      "ok": true,
+      "detail": "prefix=10 suffix=4 joined=14"
+    },
+    {
+      "name": "cancel/resume join after 13 blocks (cp=r4:0x3:1)",
+      "ok": true,
+      "detail": "prefix=13 suffix=1 joined=14"
+    },
+    {
+      "name": "in-process cancel/resume consistency check",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "xUnit TestUID401 suite",
+      "ok": true,
+      "detail": "eedback/uid401/src/csharp/Intel/Iced/bin/Debug/netstandard2.1/Iced.dll\n  Iced.UnitTests -> /home/codex/feedback/uid401/src/csharp/Intel/Iced.UnitTests/bin/Debug/net10.0/Iced.UnitTests.dll\nTest run for /home/codex/feedback/uid401/src/csharp/Intel/Iced.UnitTests/bin/Debug/net10.0/Iced.UnitTests.dll (.NETCoreApp,Version=v10.0)\nA total of 1 test files matched the specified pattern.\n\nPassed!  - Failed:     0, Passed:    18, Skipped:     0, Total:    18, Duration: 595 ms - Iced.UnitTests.dll (net10.0)"
+    },
+    {
+      "name": "8MiB scan exit code 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "block auxiliary capacity <= 2MiB (measured 1048576 bytes)",
+      "ok": true,
+      "detail": "aux=1048576 limit=2097152 blocks=2097153"
+    },
+    {
+      "name": "8MiB deterministic block/instruction counts",
+      "ok": true,
+      "detail": "blocks=2097153 insn=3774877 elapsed=575.0879ms"
+    },
+    {
+      "name": "fixed 8MiB workload artifact present",
+      "ok": true,
+      "detail": "size=8388608"
+    }
+  ],
+  "bench": {
+    "bytes": 8388608,
+    "blockCount": 2097153,
+    "instructionCount": 3774877,
+    "regions": 1,
+    "auxiliaryCapacityBytes": 1048576,
+    "auxiliaryLimitBytes": 2097152,
+    "auxiliaryGatePass": true,
+    "elapsedMilliseconds": 575.0879,
+    "allocatedBytes": 1593456,
+    "peakWorkingSetBytes": 43560960,
+    "expectedBlockCount": 2097153,
+    "countsMatchExpected": true
+  },
+  "oracleBlocks": 14
+}

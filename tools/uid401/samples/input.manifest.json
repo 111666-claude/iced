@@ -1,0 +1,10 @@
+{
+  "bitness": 64,
+  "regions": [
+    { "id": 0, "baseAddress": "0x1000", "file": "ctrl.bin" },
+    { "id": 1, "baseAddress": "0x401000", "file": "side.bin" },
+    { "id": 2, "baseAddress": "0x5000", "file": "cross.bin" },
+    { "id": 3, "baseAddress": "0x6000", "file": "empty.bin" },
+    { "id": 4, "baseAddress": "0x7000", "file": "trunc.bin" }
+  ]
+}
