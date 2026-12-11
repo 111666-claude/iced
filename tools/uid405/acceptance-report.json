@@ -1,0 +1,51 @@
+{
+  "uid": 405,
+  "ok": true,
+  "passed": 6,
+  "total": 6,
+  "elapsedSeconds": 5.41,
+  "checks": [
+    {
+      "name": "fixture generator runs",
+      "ok": true,
+      "detail": "wrote 76 bytes to /home/codex/feedback/uid405/tools/uid405/samples/control-flow-fixture.bin\n  f_loop       0x1000-0x101B\n  f_forward    0x101B-0x1032\n  f_straight   0x1032-0x103B\n  f_cross_bad  0x103B-0x104C\n  label h_loop       0x100E\n  label f0_exit      0x1017\n  label f1_join      0x102D"
+    },
+    {
+      "name": "fixture bytes match layout manifest (76 bytes, sha256)",
+      "ok": true,
+      "detail": "len=76 sha=1882c0d5c57970e5..."
+    },
+    {
+      "name": "cargo test uid405_control_flow (9 oracle/canonical/lifecycle tests)",
+      "ok": true,
+      "detail": "9/9 passed"
+    },
+    {
+      "name": "control_flow_report example selftest (12 checks)",
+      "ok": true,
+      "detail": ", \"Return\")]\n[PASS] unconditional backward jmp is the single loop back edge -- edge3=LoopBackEdge { loop_id: 0 } loops=[LoopInfo { id: 0, header_block: 1, header_address: 4110, back_edge_ids: [3], back_edge_addresses: [4117] }]\n[PASS] conditional forward exit is not counted as a loop -- ForwardJump\n[PASS] f_forward: je and unconditional jmp are forward jumps to duplicate join -- edges=[ForwardJump, Fallthrough, ForwardJump, Return] dup=[DuplicateTarget { address: 4141, block: Some(2), incoming_edge_ids: [0, 2] }]\n[PASS] f_straight is one return block with no jumps or loops -- blocks=[BlockInfo { index: 0, start: 4146, end: 4155, instruction_count: 4, role: Return, terminator: Return }]\n[PASS] illegal cross-function jmp 0x1044 -> f_straight 0x1032 is classified, not looped -- edge0=CrossFunctionIllegal { target_function: 2 } diag=[Diagnostic { code: CrossFunctionTarget, message: \"unconditional jump at 0x1044 targets 0x1032 in function f_straight (index 2)\", at: 4164, edge_id: Some(0) }]\n[PASS] session keeps confirmed 3-function prefix after illegal target -- state=Blocked(IllegalTarget { function: \"f_cross_bad\", diagnostic: Diagnostic { code: CrossFunctionTarget, message: \"unconditi"
+    },
+    {
+      "name": "selftest.result.json is valid and all checks ok",
+      "ok": true,
+      "detail": "checks=12 summary={'functionCount': 4, 'blockCount': 10, 'instructionCount': 31, 'loopCount': 1, 'loopBackEdgeCount': 1, 'forwardJumpCount': 3, 'unconditionalForwardJumpCount': 1, 'crossFunctionCount': 1, 'returnBlockCount': 4, 'duplicateTargetCount': 1}"
+    },
+    {
+      "name": "JSON report summary equals canonical manifest",
+      "ok": true,
+      "detail": "{\"functionCount\": 4, \"blockCount\": 10, \"instructionCount\": 31, \"loopCount\": 1, \"loopBackEdgeCount\": 1, \"forwardJumpCount\": 3, \"unconditionalForwardJumpCount\": 1, \"crossFunctionCount\": 1, \"returnBlockCount\": 4, \"duplicateTargetCount\": 1}"
+    }
+  ],
+  "cliSummary": {
+    "functionCount": 4,
+    "blockCount": 10,
+    "instructionCount": 31,
+    "loopCount": 1,
+    "loopBackEdgeCount": 1,
+    "forwardJumpCount": 3,
+    "unconditionalForwardJumpCount": 1,
+    "crossFunctionCount": 1,
+    "returnBlockCount": 4,
+    "duplicateTargetCount": 1
+  }
+}

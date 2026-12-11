@@ -1,0 +1,41 @@
+{
+  "baseIp": 4096,
+  "bitness": 64,
+  "byteLength": 76,
+  "functions": [
+    {
+      "name": "f_loop",
+      "start": 4096,
+      "end": 4123,
+      "startOffset": 0,
+      "endOffset": 27
+    },
+    {
+      "name": "f_forward",
+      "start": 4123,
+      "end": 4146,
+      "startOffset": 27,
+      "endOffset": 50
+    },
+    {
+      "name": "f_straight",
+      "start": 4146,
+      "end": 4155,
+      "startOffset": 50,
+      "endOffset": 59
+    },
+    {
+      "name": "f_cross_bad",
+      "start": 4155,
+      "end": 4172,
+      "startOffset": 59,
+      "endOffset": 76
+    }
+  ],
+  "labels": {
+    "h_loop": 4110,
+    "f0_exit": 4119,
+    "f1_join": 4141
+  },
+  "sha256": "1882c0d5c57970e5e9899153010e946e7bf773698b9ed08efbc23b11d6f2ce2e"
+}

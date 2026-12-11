@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "checks": [{"name":"fixed fixture decodes and analyzes","ok":true,"detail":"76 bytes"},{"name":"summary matches independent block graph manifest","ok":true,"detail":"ReportSummary { function_count: 4, block_count: 10, instruction_count: 31, loop_count: 1, loop_back_edge_count: 1, forward_jump_count: 3, unconditional_forward_jump_count: 1, cross_function_count: 1, return_block_count: 4, duplicate_target_count: 1 }"},{"name":"f_loop spans/roles (back edge 0x1015 -> header 0x100e)","ok":true,"detail":"[(4096, 4110, 4, \"Entry\"), (4110, 4117, 3, \"LoopHeader { loop_id: 0 }\"), (4117, 4119, 1, \"Ordinary\"), (4119, 4123, 3, \"Return\")]"},{"name":"unconditional backward jmp is the single loop back edge","ok":true,"detail":"edge3=LoopBackEdge { loop_id: 0 } loops=[LoopInfo { id: 0, header_block: 1, header_address: 4110, back_edge_ids: [3], back_edge_addresses: [4117] }]"},{"name":"conditional forward exit is not counted as a loop","ok":true,"detail":"ForwardJump"},{"name":"f_forward: je and unconditional jmp are forward jumps to duplicate join","ok":true,"detail":"edges=[ForwardJump, Fallthrough, ForwardJump, Return] dup=[DuplicateTarget { address: 4141, block: Some(2), incoming_edge_ids: [0, 2] }]"},{"name":"f_straight is one return block with no jumps or loops","ok":true,"detail":"blocks=[BlockInfo { index: 0, start: 4146, end: 4155, instruction_count: 4, role: Return, terminator: Return }]"},{"name":"illegal cross-function jmp 0x1044 -> f_straight 0x1032 is classified, not looped","ok":true,"detail":"edge0=CrossFunctionIllegal { target_function: 2 } diag=[Diagnostic { code: CrossFunctionTarget, message: \"unconditional jump at 0x1044 targets 0x1032 in function f_straight (index 2)\", at: 4164, edge_id: Some(0) }]"},{"name":"session keeps confirmed 3-function prefix after illegal target","ok":true,"detail":"state=Blocked(IllegalTarget { function: \"f_cross_bad\", diagnostic: Diagnostic { code: CrossFunctionTarget, message: \"unconditional jump at 0x1044 targets 0x1032 in function f_straight (index 2)\", at: 4164, edge_id: Some(0) } }) confirmed=3 graphs=4"},{"name":"retry reads cached prefix without reclassifying (graphs_built stays 4)","ok":true,"detail":"graphs=4"},{"name":"truncated stream preserves the same verified prefix","ok":true,"detail":"confirmed=3 state=Blocked(Truncated { function: \"f_cross_bad\", start: 4155, planned_end: 4172, available_end: 4156 })"},{"name":"extended retry classifies only the completed suffix and stays blocked on illegal target","ok":true,"detail":"graphs=4 state=Blocked(IllegalTarget { function: \"f_cross_bad\", diagnostic: Diagnostic { code: CrossFunctionTarget, message: \"unconditional jump at 0x1044 targets 0x1032 in function f_straight (index 2)\", at: 4164, edge_id: Some(0) } })"}],
+  "report": {
+  "bitness": 64,
+  "baseIp": "0x1000",
+  "byteLength": 76,
+  "summary": {"functionCount":4,"blockCount":10,"instructionCount":31,"loopCount":1,"loopBackEdgeCount":1,"forwardJumpCount":3,"unconditionalForwardJumpCount":1,"crossFunctionCount":1,"returnBlockCount":4,"duplicateTargetCount":1},
+  "functions": [
+    {
+      "index": 0,
+      "name": "f_loop",
+      "start": "0x1000", "end": "0x101B",
+      "instructionCount": 11,
+      "blocks": [{"index":0,"start":"0x1000","end":"0x100E","instructionCount":4,"role":"entry","terminator":"linear"},{"index":1,"start":"0x100E","end":"0x1015","instructionCount":3,"role":"loop_header","terminator":"conditional_branch"},{"index":2,"start":"0x1015","end":"0x1017","instructionCount":1,"role":"ordinary","terminator":"unconditional_jump"},{"index":3,"start":"0x1017","end":"0x101B","instructionCount":3,"role":"return","terminator":"return"}],
+      "edges": [{"id":0,"fromBlock":0,"kind":"fallthrough","target":"0x100E","targetFunction":0,"targetBlock":1,"classification":"fallthrough"},{"id":1,"fromBlock":1,"kind":"conditional_taken","target":"0x1017","targetFunction":0,"targetBlock":3,"classification":"forward_jump"},{"id":2,"fromBlock":1,"kind":"fallthrough","target":"0x1015","targetFunction":0,"targetBlock":2,"classification":"fallthrough"},{"id":3,"fromBlock":2,"kind":"unconditional_jump","target":"0x100E","targetFunction":0,"targetBlock":1,"classification":"loop_back_edge:0"},{"id":4,"fromBlock":3,"kind":"return","target":null,"targetFunction":null,"targetBlock":null,"classification":"return"}],
+      "loops": [{"id":0,"headerBlock":1,"headerAddress":"0x100E","backEdgeIds":[3],"backEdgeAddresses":["0x1015"]}],
+      "duplicateTargets": [],
+      "diagnostics": []
+    },
+    {
+      "index": 1,
+      "name": "f_forward",
+      "start": "0x101B", "end": "0x1032",
+      "instructionCount": 9,
+      "blocks": [{"index":0,"start":"0x101B","end":"0x1026","instructionCount":4,"role":"entry","terminator":"conditional_branch"},{"index":1,"start":"0x1026","end":"0x102D","instructionCount":2,"role":"ordinary","terminator":"unconditional_jump"},{"index":2,"start":"0x102D","end":"0x1032","instructionCount":3,"role":"return","terminator":"return"}],
+      "edges": [{"id":0,"fromBlock":0,"kind":"conditional_taken","target":"0x102D","targetFunction":1,"targetBlock":2,"classification":"forward_jump"},{"id":1,"fromBlock":0,"kind":"fallthrough","target":"0x1026","targetFunction":1,"targetBlock":1,"classification":"fallthrough"},{"id":2,"fromBlock":1,"kind":"unconditional_jump","target":"0x102D","targetFunction":1,"targetBlock":2,"classification":"forward_jump"},{"id":3,"fromBlock":2,"kind":"return","target":null,"targetFunction":null,"targetBlock":null,"classification":"return"}],
+      "loops": [],
+      "duplicateTargets": [{"address":"0x102D","block":2,"incomingEdgeIds":[0,2]}],
+      "diagnostics": []
+    },
+    {
+      "index": 2,
+      "name": "f_straight",
+      "start": "0x1032", "end": "0x103B",
+      "instructionCount": 4,
+      "blocks": [{"index":0,"start":"0x1032","end":"0x103B","instructionCount":4,"role":"return","terminator":"return"}],
+      "edges": [{"id":0,"fromBlock":0,"kind":"return","target":null,"targetFunction":null,"targetBlock":null,"classification":"return"}],
+      "loops": [],
+      "duplicateTargets": [],
+      "diagnostics": []
+    },
+    {
+      "index": 3,
+      "name": "f_cross_bad",
+      "start": "0x103B", "end": "0x104C",
+      "instructionCount": 7,
+      "blocks": [{"index":0,"start":"0x103B","end":"0x1049","instructionCount":4,"role":"entry","terminator":"unconditional_jump"},{"index":1,"start":"0x1049","end":"0x104C","instructionCount":3,"role":"return","terminator":"return"}],
+      "edges": [{"id":0,"fromBlock":0,"kind":"unconditional_jump","target":"0x1032","targetFunction":2,"targetBlock":null,"classification":"cross_function_illegal:2"},{"id":1,"fromBlock":1,"kind":"return","target":null,"targetFunction":null,"targetBlock":null,"classification":"return"}],
+      "loops": [],
+      "duplicateTargets": [],
+      "diagnostics": [{"code":"cross_function_target","message":"unconditional jump at 0x1044 targets 0x1032 in function f_straight (index 2)","at":"0x1044","edgeId":0}]
+    }
+  ]
+}
+}

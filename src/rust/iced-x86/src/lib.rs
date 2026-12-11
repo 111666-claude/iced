@@ -133,6 +133,10 @@ mod code;
 pub mod code_asm;
 #[cfg(any(feature = "decoder", feature = "encoder"))]
 mod constant_offsets;
+/// Graph-based control-flow report: loop back edges, forward jumps,
+/// cross-function targets and return blocks with a resumable session.
+#[cfg(all(feature = "decoder", feature = "instr_info"))]
+pub mod control_flow;
 #[cfg(any(feature = "decoder", feature = "gas", feature = "intel", feature = "masm", feature = "nasm", feature = "fast_fmt"))]
 mod data_reader;
 #[cfg(feature = "decoder")]

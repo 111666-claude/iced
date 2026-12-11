@@ -1,0 +1,52 @@
+{
+  "bitness": 64,
+  "baseIp": "0x1000",
+  "byteLength": 76,
+  "summary": {"functionCount":4,"blockCount":10,"instructionCount":31,"loopCount":1,"loopBackEdgeCount":1,"forwardJumpCount":3,"unconditionalForwardJumpCount":1,"crossFunctionCount":1,"returnBlockCount":4,"duplicateTargetCount":1},
+  "functions": [
+    {
+      "index": 0,
+      "name": "f_loop",
+      "start": "0x1000", "end": "0x101B",
+      "instructionCount": 11,
+      "blocks": [{"index":0,"start":"0x1000","end":"0x100E","instructionCount":4,"role":"entry","terminator":"linear"},{"index":1,"start":"0x100E","end":"0x1015","instructionCount":3,"role":"loop_header","terminator":"conditional_branch"},{"index":2,"start":"0x1015","end":"0x1017","instructionCount":1,"role":"ordinary","terminator":"unconditional_jump"},{"index":3,"start":"0x1017","end":"0x101B","instructionCount":3,"role":"return","terminator":"return"}],
+      "edges": [{"id":0,"fromBlock":0,"kind":"fallthrough","target":"0x100E","targetFunction":0,"targetBlock":1,"classification":"fallthrough"},{"id":1,"fromBlock":1,"kind":"conditional_taken","target":"0x1017","targetFunction":0,"targetBlock":3,"classification":"forward_jump"},{"id":2,"fromBlock":1,"kind":"fallthrough","target":"0x1015","targetFunction":0,"targetBlock":2,"classification":"fallthrough"},{"id":3,"fromBlock":2,"kind":"unconditional_jump","target":"0x100E","targetFunction":0,"targetBlock":1,"classification":"loop_back_edge:0"},{"id":4,"fromBlock":3,"kind":"return","target":null,"targetFunction":null,"targetBlock":null,"classification":"return"}],
+      "loops": [{"id":0,"headerBlock":1,"headerAddress":"0x100E","backEdgeIds":[3],"backEdgeAddresses":["0x1015"]}],
+      "duplicateTargets": [],
+      "diagnostics": []
+    },
+    {
+      "index": 1,
+      "name": "f_forward",
+      "start": "0x101B", "end": "0x1032",
+      "instructionCount": 9,
+      "blocks": [{"index":0,"start":"0x101B","end":"0x1026","instructionCount":4,"role":"entry","terminator":"conditional_branch"},{"index":1,"start":"0x1026","end":"0x102D","instructionCount":2,"role":"ordinary","terminator":"unconditional_jump"},{"index":2,"start":"0x102D","end":"0x1032","instructionCount":3,"role":"return","terminator":"return"}],
+      "edges": [{"id":0,"fromBlock":0,"kind":"conditional_taken","target":"0x102D","targetFunction":1,"targetBlock":2,"classification":"forward_jump"},{"id":1,"fromBlock":0,"kind":"fallthrough","target":"0x1026","targetFunction":1,"targetBlock":1,"classification":"fallthrough"},{"id":2,"fromBlock":1,"kind":"unconditional_jump","target":"0x102D","targetFunction":1,"targetBlock":2,"classification":"forward_jump"},{"id":3,"fromBlock":2,"kind":"return","target":null,"targetFunction":null,"targetBlock":null,"classification":"return"}],
+      "loops": [],
+      "duplicateTargets": [{"address":"0x102D","block":2,"incomingEdgeIds":[0,2]}],
+      "diagnostics": []
+    },
+    {
+      "index": 2,
+      "name": "f_straight",
+      "start": "0x1032", "end": "0x103B",
+      "instructionCount": 4,
+      "blocks": [{"index":0,"start":"0x1032","end":"0x103B","instructionCount":4,"role":"return","terminator":"return"}],
+      "edges": [{"id":0,"fromBlock":0,"kind":"return","target":null,"targetFunction":null,"targetBlock":null,"classification":"return"}],
+      "loops": [],
+      "duplicateTargets": [],
+      "diagnostics": []
+    },
+    {
+      "index": 3,
+      "name": "f_cross_bad",
+      "start": "0x103B", "end": "0x104C",
+      "instructionCount": 7,
+      "blocks": [{"index":0,"start":"0x103B","end":"0x1049","instructionCount":4,"role":"entry","terminator":"unconditional_jump"},{"index":1,"start":"0x1049","end":"0x104C","instructionCount":3,"role":"return","terminator":"return"}],
+      "edges": [{"id":0,"fromBlock":0,"kind":"unconditional_jump","target":"0x1032","targetFunction":2,"targetBlock":null,"classification":"cross_function_illegal:2"},{"id":1,"fromBlock":1,"kind":"return","target":null,"targetFunction":null,"targetBlock":null,"classification":"return"}],
+      "loops": [],
+      "duplicateTargets": [],
+      "diagnostics": [{"code":"cross_function_target","message":"unconditional jump at 0x1044 targets 0x1032 in function f_straight (index 2)","at":"0x1044","edgeId":0}]
+    }
+  ]
+}
